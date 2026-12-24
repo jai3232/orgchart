@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Org Chart · ADTEC JTM Kampus Kuala Terengganu</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="brand" id="brandBtn" title="Edit chart name and date">
+      <h1 id="chartTitle">Carta Organisasi</h1>
+      <p><span id="chartPeriod"></span><span id="chartDate"></span> <span class="edit-hint">✎</span></p>
+    </button>
+
+    <div class="search">
+      <input id="search" type="search" placeholder="Search name, grade, position…" autocomplete="off">
+      <select id="statusFilter" title="Filter by status">
+        <option value="">All statuses</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <div class="group" role="group" aria-label="Zoom">
+        <button id="zoomOut" title="Zoom out">−</button>
+        <button id="zoomLabel" title="Reset to 100%">100%</button>
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="zoomFit" title="Fit chart to screen">Fit</button>
+      </div>
+      <button id="undoBtn" title="Undo (Ctrl/⌘+Z)">Undo</button>
+      <button id="addUnitBtn" title="Add a new unit">+ Unit</button>
+      <button id="panelBtn" class="primary" title="Show summary">Summary</button>
+      <div class="menu">
+        <button id="helpBtn" aria-haspopup="true" title="User manual / Manual pengguna (F1)">? Help</button>
+        <div class="menu-list" id="helpList" hidden>
+          <span class="menu-label">User manual · Manual pengguna</span>
+          <a href="manual.html#en" target="_blank" rel="noopener">📘 User Manual (English)</a>
+          <a href="manual.html#ms" target="_blank" rel="noopener">📗 Manual Pengguna (Bahasa Melayu)</a>
+        </div>
+      </div>
+      <div class="menu">
+        <button id="menuBtn" aria-haspopup="true" title="More">⋯</button>
+        <div class="menu-list" id="menuList" hidden>
+          <button id="exportBtn">Export JSON</button>
+          <button id="importBtn">Import JSON</button>
+          <button id="printBtn">Print</button>
+          <hr>
+          <button id="resetBtn" class="danger">Reset to PDF data</button>
+        </div>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main id="viewport">
+    <div id="canvas"></div>
+  </main>
+
+  <aside id="panel" class="panel" hidden>
+    <div class="panel-head">
+      <h2>Summary</h2>
+      <button class="icon" id="panelClose" aria-label="Close">✕</button>
+    </div>
+    <div id="stats" class="stats"></div>
+    <h3>Vacancies by grade</h3>
+    <table class="vac-table"><tbody id="vacTable"></tbody></table>
+    <h3>Status</h3>
+    <ul id="statusList" class="status-list"></ul>
+    <h3>Legend</h3>
+    <dl class="legend">
+      <dt>CBSM</dt><dd>Cuti Belajar Sepenuh Masa</dd>
+      <dt>Kosong</dt><dd>Vacant position</dd>
+    </dl>
+    <p class="hint">Drag a person to another position or unit. Drag a unit's header onto another unit to move the whole unit. Click a person or ✎ to edit. Changes save automatically in this browser.</p>
+    <p class="saved" id="savedAt"></p>
+  </aside>
+
+  <!-- Person editor -->
+  <dialog id="personDialog">
+    <form method="dialog" id="personForm" class="form">
+      <h2 id="personDialogTitle">Edit person</h2>
+      <div class="grid">
+        <label class="span2">Name
+          <input name="name" placeholder="Leave empty for a vacant post">
+        </label>
+        <label>Position
+          <input name="position" list="positionList" required>
+        </label>
+        <label>Role
+          <input name="role" list="roleList" placeholder="e.g. Ketua Bahagian">
+        </label>
+        <label>Grade
+          <input name="grade" required placeholder="e.g. DV6" list="gradeList">
+        </label>
+        <label>Grade notes
+          <input name="gradeNotes" placeholder="e.g. KC, TBK1, KUP, M">
+        </label>
+        <label>Status
+          <select name="status" required></select>
+        </label>
+        <label>Staff ID
+          <input name="staffId">
+        </label>
+        <label class="span2">Division / Unit (placement)
+          <select name="unitId" required></select>
+        </label>
+        <label>Department
+          <input name="department" readonly tabindex="-1" class="derived">
+        </label>
+        <label>Division
+          <input name="division" readonly tabindex="-1" class="derived">
+        </label>
+        <label>Email
+          <input name="email" type="email">
+        </label>
+        <label>Phone
+          <input name="phone" type="tel">
+        </label>
+        <label>Date joined
+          <input name="joinDate" type="date">
+        </label>
+        <label class="span2">Notes
+          <textarea name="notes" rows="2"></textarea>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="danger" id="personDelete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" value="cancel" id="personCancel">Cancel</button>
+        <button type="submit" class="primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Unit editor -->
+  <dialog id="unitDialog">
+    <form method="dialog" id="unitForm" class="form">
+      <h2 id="unitDialogTitle">Edit unit</h2>
+      <div class="grid">
+        <label class="span2">Name
+          <input name="name" required>
+        </label>
+        <label>Type
+          <select name="type">
+            <option value="pejabat">Office / Post</option>
+            <option value="jabatan">Jabatan (Department)</option>
+            <option value="bahagian">Bahagian (Division)</option>
+            <option value="unit">Unit</option>
+          </select>
+        </label>
+        <label>Sub-units layout
+          <select name="layout">
+            <option value="row">Side by side</option>
+            <option value="column">Stacked</option>
+          </select>
+        </label>
+        <label class="span2">Reports to
+          <select name="parentId"></select>
+        </label>
+        <label>Header colour
+          <span class="color-row">
+            <input name="color" type="color">
+            <label class="inline"><input type="checkbox" name="inherit"> Inherit</label>
+          </span>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="danger" id="unitDelete">Delete</button>
+        <button type="button" id="unitAddChild">+ Sub-unit</button>
+        <span class="spacer"></span>
+        <button type="button" id="unitCancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Chart details editor -->
+  <dialog id="metaDialog">
+    <form method="dialog" id="metaForm" class="form">
+      <h2>Chart details</h2>
+      <div class="grid">
+        <label class="span2">Chart name
+          <input name="title" required placeholder="e.g. Carta Organisasi ADTEC JTM Kampus Kuala Terengganu">
+        </label>
+        <label>Period (month &amp; year)
+          <input name="period" type="month" required>
+        </label>
+        <label>Chart date (last edited)
+          <input name="updated" readonly tabindex="-1" class="derived" title="Set automatically whenever the chart is changed">
+        </label>
+      </div>
+      <div class="form-actions">
+        <span class="spacer"></span>
+        <button type="button" id="metaCancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="positionList"></datalist>
+  <datalist id="gradeList"></datalist>
+  <datalist id="roleList">
+    <option value="Pengarah"></option>
+    <option value="Timbalan Pengarah"></option>
+    <option value="Ketua Jabatan"></option>
+    <option value="Ketua Bahagian"></option>
+    <option value="Ketua Unit"></option>
+  </datalist>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

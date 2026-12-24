@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Manual · Manual Pengguna — Org Chart</title>
+  <link rel="stylesheet" href="css/manual.css">
+</head>
+<body>
+  <div class="bar">
+    <span class="title" id="barTitle">Organisation Chart — User Manual</span>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ms" aria-pressed="false">Bahasa Melayu</button>
+    </div>
+    <button type="button" id="printBtn"><span data-en>Print</span><span data-ms hidden>Cetak</span></button>
+    <a href="index.html" id="backLink"><span data-en>← Back to chart</span><span data-ms hidden>← Kembali ke carta</span></a>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <h2 id="tocTitle">Contents</h2>
+      <ol id="toc"></ol>
+    </nav>
+
+    <main>
+      <!-- ===================================================== ENGLISH -->
+      <article id="manual-en" lang="en">
+        <h1>Organisation Chart App — User Manual</h1>
+        <p class="lead">How to view, update, rearrange and save the ADTEC JTM Kampus Kuala Terengganu organisation chart.</p>
+
+        <h2 id="en-intro">Introduction</h2>
+        <p>This app shows the organisation chart as interactive cards. You can:</p>
+        <ul>
+          <li>update each person's details: name, position, grade, status, department, division and more;</li>
+          <li>drag and drop people to new positions or units, and drag whole units to new places in the structure;</li>
+          <li>add, edit and delete people and units;</li>
+          <li>search, filter and see a summary of filled and vacant positions;</li>
+          <li>print the chart, and export or import it as a backup file.</li>
+        </ul>
+        <p>The first time you open it, the chart is filled with the data from the PDF <em>Carta Organisasi ADTEC KT Disember 2026</em>. Every change is saved automatically in your web browser.</p>
+
+        <h2 id="en-start">Getting started</h2>
+        <ol>
+          <li>Keep the app files together in one folder: <code>index.html</code>, <code>manual.html</code> and the <code>css</code> and <code>js</code> folders.</li>
+          <li>Open <code>index.html</code> in a modern web browser (Chrome, Edge, Firefox or Safari). You don't need an internet connection or any installation.</li>
+          <li>The chart opens zoomed to fit your screen.</li>
+        </ol>
+        <div class="tip"><p>Open this manual at any time from the <span class="ui">? Help</span> menu in the top bar, or press <kbd>F1</kbd>.</p></div>
+
+        <h2 id="en-screen">The screen</h2>
+        <table>
+          <tr><th>Area</th><th>What it does</th></tr>
+          <tr><td>Chart name (top left)</td><td>Shows the chart name, period and chart date. Click it to edit the name and period.</td></tr>
+          <tr><td>Search box &amp; status list</td><td>Find people and highlight them on the chart.</td></tr>
+          <tr><td><span class="ui">−</span> <span class="ui">100%</span> <span class="ui">+</span> <span class="ui">Fit</span></td><td>Zoom out, reset to 100%, zoom in, and fit the whole chart on the screen.</td></tr>
+          <tr><td><span class="ui">Undo</span></td><td>Reverses your last change.</td></tr>
+          <tr><td><span class="ui">+ Unit</span></td><td>Adds a new unit (Jabatan, Bahagian, Unit or office).</td></tr>
+          <tr><td><span class="ui">Summary</span></td><td>Opens the side panel with totals, vacancies and statuses.</td></tr>
+          <tr><td><span class="ui">? Help</span></td><td>Opens this manual in English or Bahasa Melayu.</td></tr>
+          <tr><td><span class="ui">⋯</span></td><td>More options: Export JSON, Import JSON, Print, Reset to PDF data.</td></tr>
+          <tr><td>Chart area</td><td>The organisation chart itself.</td></tr>
+        </table>
+
+        <h2 id="en-navigate">Moving around the chart</h2>
+        <ul>
+          <li><strong>Pan:</strong> press and drag on an empty part of the background. You can also use the scroll bars, mouse wheel or trackpad.</li>
+          <li><strong>Zoom:</strong> use <span class="ui">+</span> and <span class="ui">−</span>, or hold <kbd>Ctrl</kbd> (Windows) or <kbd>⌘</kbd> (Mac) while scrolling. Zoom goes from 20% to 200%.</li>
+          <li><strong>Fit:</strong> <span class="ui">Fit</span> shows the whole chart. Click the percentage to go back to 100%.</li>
+          <li>The app remembers your zoom level for next time.</li>
+        </ul>
+
+        <h2 id="en-read">Reading the chart</h2>
+        <p>Each box is a <strong>unit</strong>: the Pengarah, a Timbalan Pengarah, a Jabatan, a Bahagian or a Unit. Lines show who reports to whom.</p>
+        <div class="demo-card" aria-hidden="true">
+          <div class="h"><small>BAHAGIAN</small><b>Penyenggaraan Mekanikal</b><i>+ ✎</i></div>
+          <div class="r"><span>DV8<small>KC</small></span><span><b>Suhaimi bin Mohamed</b><small>Ketua Bahagian</small></span></div>
+          <div class="r"><span>DV6<small>KC</small></span><span>Ridzuan bin Ibrahim</span></div>
+          <div class="r k"><span>DV5</span><span>KOSONG</span></div>
+          <div class="f">5/7 filled</div>
+        </div>
+        <ul>
+          <li><strong>Header:</strong> the unit type and name. <span class="ui">+</span> adds a person and <span class="ui">✎</span> edits the unit.</li>
+          <li><strong>Each row is one position:</strong> the grade is on the left, with grade notes such as KC, TBK1 or KUP underneath, and the name is on the right.</li>
+          <li><strong>Bold name:</strong> the head of the unit (Pengarah, Timbalan Pengarah or Ketua).</li>
+          <li><strong>Footer:</strong> how many positions in the unit are filled, for example <em>5/7 filled</em>.</li>
+          <li><strong>Hover</strong> over a person to see all their details in a tooltip.</li>
+        </ul>
+        <h3>Status colours</h3>
+        <table>
+          <tr><th>Colour</th><th>Status</th><th>Meaning</th></tr>
+          <tr><td><span class="swatch sw-aktif"></span>White</td><td>Aktif</td><td>Active, in post</td></tr>
+          <tr><td><span class="swatch sw-kosong"></span>Yellow</td><td>Kosong</td><td>Vacant position</td></tr>
+          <tr><td><span class="swatch sw-cbsm"></span>Orange</td><td>CBSM</td><td>Cuti Belajar Sepenuh Masa (full-time study leave)</td></tr>
+          <tr><td><span class="swatch sw-temp"></span>Grey</td><td>Penempatan Sementara</td><td>Temporarily placed elsewhere</td></tr>
+          <tr><td><span class="swatch sw-interim"></span>Blue</td><td>Interim</td><td>Interim / acting</td></tr>
+          <tr><td><span class="swatch sw-cuti"></span>Purple</td><td>Cuti</td><td>On leave</td></tr>
+        </table>
+
+        <h2 id="en-details">Chart name, period and date</h2>
+        <ol>
+          <li>Click the chart name in the top bar, or the heading at the top of the chart.</li>
+          <li>In <strong>Chart details</strong>, change the <strong>Chart name</strong> and the <strong>Period</strong> (month and year).</li>
+          <li>Click <span class="ui">Save</span>.</li>
+        </ol>
+        <div class="note"><p>The <strong>chart date</strong> is the date the chart was last edited. It updates by itself whenever anything changes and can't be typed in.</p></div>
+
+        <h2 id="en-person">Editing a person</h2>
+        <ol>
+          <li>Click the person on the chart.</li>
+          <li>Change the details in the form.</li>
+          <li>Click <span class="ui">Save</span>, or <span class="ui">Cancel</span> (or <kbd>Esc</kbd>) to close without saving.</li>
+        </ol>
+        <table>
+          <tr><th>Field</th><th>Description</th></tr>
+          <tr><td>Name</td><td>Full name. Required, unless the status is <em>Kosong</em>.</td></tr>
+          <tr><td>Position</td><td>Job title, e.g. Penolong Pegawai Latihan Vokasional. Suggestions appear as you type.</td></tr>
+          <tr><td>Role</td><td>Leadership role, e.g. Ketua Bahagian or Ketua Unit. Heads are shown in bold.</td></tr>
+          <tr><td>Grade</td><td>Service grade, e.g. DV6, N2 or H1. Changed to capital letters automatically.</td></tr>
+          <tr><td>Grade notes</td><td>Extra grade notes from the chart, e.g. KC, TBK1, KUP or M.</td></tr>
+          <tr><td>Status</td><td>Aktif, Kosong, CBSM, Penempatan Sementara, Interim or Cuti.</td></tr>
+          <tr><td>Staff ID</td><td>Employee number (optional).</td></tr>
+          <tr><td>Division / Unit (placement)</td><td>Where the person sits on the chart. Choosing another unit here moves the person.</td></tr>
+          <tr><td>Department, Division</td><td>Filled in automatically from the placement and can't be edited.</td></tr>
+          <tr><td>Email, Phone, Date joined, Notes</td><td>Optional extra information.</td></tr>
+        </table>
+
+        <h3>Adding a person or vacant post</h3>
+        <ol>
+          <li>Click <span class="ui">+</span> in the header of the unit.</li>
+          <li>Fill in the form. For a vacant post, set <strong>Status</strong> to <em>Kosong</em> and leave the name empty.</li>
+          <li>Click <span class="ui">Save</span>. The new row is added at the bottom of the unit.</li>
+        </ol>
+
+        <h3>When someone leaves</h3>
+        <p>To keep the position on the chart, open the person and change <strong>Status</strong> to <em>Kosong</em>, then clear the name. To remove the position completely, click <span class="ui">Delete</span> in the form and confirm.</p>
+
+        <h2 id="en-drag">Drag and drop people</h2>
+        <ol>
+          <li>Press and hold the mouse on a person.</li>
+          <li>Drag them to where they should go:
+            <ul>
+              <li><strong>onto another person:</strong> a blue line shows whether they will go <em>above</em> or <em>below</em> that person;</li>
+              <li><strong>onto an empty part of a unit card:</strong> the list is outlined and the person goes to the <em>end</em> of that unit.</li>
+            </ul>
+          </li>
+          <li>Release the mouse.</li>
+        </ol>
+        <p>This works within the same unit, to change the order, and between units. The person's <strong>Department</strong> and <strong>Division</strong> are updated automatically.</p>
+        <div class="warn"><p>Drag and drop needs a mouse or trackpad. It doesn't work on phones and most tablets. There, open the person and change <strong>Division / Unit (placement)</strong> instead.</p></div>
+
+        <h2 id="en-units">Managing units</h2>
+        <h3>Editing a unit</h3>
+        <p>Click <span class="ui">✎</span> in the unit header, or double-click the header. You can change:</p>
+        <table>
+          <tr><th>Field</th><th>Description</th></tr>
+          <tr><td>Name</td><td>Unit name, e.g. Elektrik.</td></tr>
+          <tr><td>Type</td><td>Office / Post, Jabatan (Department), Bahagian (Division) or Unit. The type controls what people get as their Department and Division.</td></tr>
+          <tr><td>Sub-units layout</td><td><em>Side by side</em> (across) or <em>Stacked</em> (a list going down, like the Bahagian under each Jabatan).</td></tr>
+          <tr><td>Reports to</td><td>The parent unit. Changing it moves the unit.</td></tr>
+          <tr><td>Header colour</td><td>Choose a colour, or tick <em>Inherit</em> to use the parent's colour.</td></tr>
+        </table>
+        <h3>Adding a unit</h3>
+        <ul>
+          <li>Open a unit with <span class="ui">✎</span> and click <span class="ui">+ Sub-unit</span> to add a unit under it, or</li>
+          <li>click <span class="ui">+ Unit</span> in the top bar and choose the parent in <strong>Reports to</strong>.</li>
+        </ul>
+        <h3>Moving a unit</h3>
+        <p>Drag a unit by its <strong>coloured header</strong> and drop it on another unit. It becomes a sub-unit of that unit, together with all its people and sub-units. A unit can't be dropped into one of its own sub-units.</p>
+        <h3>Deleting a unit</h3>
+        <p>Open the unit and click <span class="ui">Delete</span>. Its people and sub-units move up to the parent unit, so nobody is lost. The top unit (Pengarah) can only be deleted when it is empty.</p>
+
+        <h2 id="en-search">Search and filter</h2>
+        <ul>
+          <li>Type in the search box. You can search by name, position, grade, grade notes, role, status, department, division, unit, staff ID, email or notes. Matching people are outlined in green and everyone else is faded.</li>
+          <li>Press <kbd>Enter</kbd> to jump to the first match and see how many matches there are.</li>
+          <li>Use the <strong>All statuses</strong> list to show only one status, e.g. <em>Kosong</em>.</li>
+          <li>Press <kbd>/</kbd> to jump to the search box. Clear the box to stop highlighting.</li>
+        </ul>
+
+        <h2 id="en-summary">Summary panel</h2>
+        <p>Click <span class="ui">Summary</span> to open the panel on the right. It shows:</p>
+        <ul>
+          <li><strong>Totals:</strong> Positions, Filled, Vacant and Units.</li>
+          <li><strong>Vacancies by grade:</strong> a table like the <em>Kekosongan Jawatan</em> table in the PDF. Click a row to highlight those vacant posts, and click it again to clear.</li>
+          <li><strong>Status:</strong> the number of people with each status. Click one to filter the chart.</li>
+          <li><strong>Legend</strong> and the time the chart was <strong>last saved</strong>.</li>
+        </ul>
+
+        <h2 id="en-undo">Undo</h2>
+        <p>Click <span class="ui">Undo</span> or press <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on Mac) to reverse your last change. You can undo up to 50 steps.</p>
+        <div class="note"><p>The undo history only lasts while the page is open. After you reload or close the page, earlier changes can't be undone.</p></div>
+
+        <h2 id="en-save">Saving, backup and restore</h2>
+        <h3>Automatic saving</h3>
+        <p>Every change is saved straight away in the browser's <strong>local storage</strong>. There's no save button for the chart.</p>
+        <div class="warn">
+          <p>The data is stored <strong>only in this browser on this computer</strong>. It won't appear in a different browser, on another computer, or in a private or incognito window. Clearing your browsing data deletes it. <strong>Export a backup regularly.</strong></p>
+        </div>
+        <h3>Export (backup)</h3>
+        <p>Choose <span class="ui">⋯</span> → <span class="ui">Export JSON</span>. A file named like <code>orgchart-2026-12-03.json</code> is downloaded. Keep it somewhere safe, or send it to a colleague.</p>
+        <h3>Import (restore)</h3>
+        <p>Choose <span class="ui">⋯</span> → <span class="ui">Import JSON</span> and pick a file you exported earlier. It <strong>replaces</strong> the current chart. If you change your mind, click <span class="ui">Undo</span>.</p>
+        <h3>Reset to PDF data</h3>
+        <p><span class="ui">⋯</span> → <span class="ui">Reset to PDF data</span> brings back the original chart from the PDF and removes all your changes. You can undo it while the page is still open.</p>
+        <p>If the app is open in two browser tabs, a change in one tab appears in the other automatically.</p>
+
+        <h2 id="en-print">Printing</h2>
+        <ol>
+          <li>Choose <span class="ui">⋯</span> → <span class="ui">Print</span>. The chart is fitted to the page and the top bar is hidden.</li>
+          <li>The page is set to <strong>A3 landscape</strong>. Choose another paper size in the print window if you need to, or <em>Save as PDF</em>.</li>
+          <li>If the colours don't print, turn on <strong>Background graphics</strong> in the print window's options.</li>
+        </ol>
+        <div class="tip"><p>To print only part of the chart, search or filter first. Everyone else is printed normally.</p></div>
+
+        <h2 id="en-keys">Keyboard shortcuts</h2>
+        <table>
+          <tr><th>Keys</th><th>Action</th></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Go to the search box</td></tr>
+          <tr><td><kbd>Enter</kbd> (in search)</td><td>Jump to the first match</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll</td><td>Zoom in or out</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close a form or menu</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>Open this manual</td></tr>
+        </table>
+
+        <h2 id="en-faq">Troubleshooting</h2>
+        <h3>My changes have disappeared</h3>
+        <p>Check that you're using the same browser and computer, and not a private window. If browsing data was cleared, import your latest exported JSON backup.</p>
+        <h3>I can't drag a person</h3>
+        <p>Press on the person's row, not on the background, and hold while you move. On touch devices, use the person's form to change their placement.</p>
+        <h3>The chart is too small or too big</h3>
+        <p>Click <span class="ui">Fit</span>, or click the percentage to go back to 100%.</p>
+        <h3>I made a mistake</h3>
+        <p>Click <span class="ui">Undo</span>. If the page has already been reloaded, import a backup or fix the details by hand.</p>
+        <p class="back-top"><a href="#manual-en">↑ Back to top</a></p>
+      </article>
+
+      <!-- ===================================================== BAHASA MELAYU -->
+      <article id="manual-ms" lang="ms" hidden>
+        <h1>Aplikasi Carta Organisasi — Manual Pengguna</h1>
+        <p class="lead">Cara melihat, mengemas kini, menyusun semula dan menyimpan carta organisasi ADTEC JTM Kampus Kuala Terengganu.</p>
+
+        <h2 id="ms-intro">Pengenalan</h2>
+        <p>Aplikasi ini memaparkan carta organisasi dalam bentuk kad interaktif. Anda boleh:</p>
+        <ul>
+          <li>mengemas kini maklumat setiap kakitangan: nama, jawatan, gred, status, jabatan, bahagian dan lain-lain;</li>
+          <li>menyeret dan melepaskan (<em>drag and drop</em>) kakitangan ke kedudukan atau unit baharu, dan memindahkan keseluruhan unit dalam struktur;</li>
+          <li>menambah, mengedit dan memadam kakitangan serta unit;</li>
+          <li>mencari, menapis dan melihat ringkasan jawatan yang diisi dan yang kosong;</li>
+          <li>mencetak carta, serta mengeksport atau mengimport carta sebagai fail sandaran.</li>
+        </ul>
+        <p>Kali pertama aplikasi dibuka, carta diisi dengan data daripada PDF <em>Carta Organisasi ADTEC KT Disember 2026</em>. Setiap perubahan disimpan secara automatik dalam pelayar web anda.</p>
+
+        <h2 id="ms-start">Bermula</h2>
+        <ol>
+          <li>Simpan semua fail aplikasi bersama dalam satu folder: <code>index.html</code>, <code>manual.html</code> serta folder <code>css</code> dan <code>js</code>.</li>
+          <li>Buka <code>index.html</code> dalam pelayar web moden (Chrome, Edge, Firefox atau Safari). Sambungan internet atau pemasangan tidak diperlukan.</li>
+          <li>Carta akan dibuka dengan saiz yang muat pada skrin anda.</li>
+        </ol>
+        <div class="tip"><p>Manual ini boleh dibuka pada bila-bila masa melalui menu <span class="ui">? Help</span> di bar atas, atau dengan menekan <kbd>F1</kbd>.</p></div>
+
+        <h2 id="ms-screen">Paparan skrin</h2>
+        <table>
+          <tr><th>Bahagian skrin</th><th>Fungsi</th></tr>
+          <tr><td>Nama carta (kiri atas)</td><td>Memaparkan nama carta, tempoh dan tarikh carta. Klik untuk mengubah nama dan tempoh.</td></tr>
+          <tr><td>Kotak carian &amp; senarai status</td><td>Mencari kakitangan dan menyerlahkan mereka pada carta.</td></tr>
+          <tr><td><span class="ui">−</span> <span class="ui">100%</span> <span class="ui">+</span> <span class="ui">Fit</span></td><td>Zum keluar, kembali ke 100%, zum masuk, dan muatkan seluruh carta pada skrin.</td></tr>
+          <tr><td><span class="ui">Undo</span></td><td>Membatalkan perubahan terakhir.</td></tr>
+          <tr><td><span class="ui">+ Unit</span></td><td>Menambah unit baharu (Jabatan, Bahagian, Unit atau pejabat).</td></tr>
+          <tr><td><span class="ui">Summary</span></td><td>Membuka panel ringkasan: jumlah, kekosongan dan status.</td></tr>
+          <tr><td><span class="ui">? Help</span></td><td>Membuka manual ini dalam Bahasa Inggeris atau Bahasa Melayu.</td></tr>
+          <tr><td><span class="ui">⋯</span></td><td>Pilihan lain: Export JSON, Import JSON, Print, Reset to PDF data.</td></tr>
+          <tr><td>Ruang carta</td><td>Carta organisasi itu sendiri.</td></tr>
+        </table>
+        <div class="note"><p>Label butang dalam aplikasi adalah dalam Bahasa Inggeris. Manual ini menyebut label tersebut seperti yang tertera pada skrin, contohnya <span class="ui">Save</span> (Simpan) dan <span class="ui">Cancel</span> (Batal).</p></div>
+
+        <h2 id="ms-navigate">Bergerak dalam carta</h2>
+        <ul>
+          <li><strong>Menggerakkan paparan:</strong> tekan dan seret pada ruang latar yang kosong. Anda juga boleh menggunakan bar skrol, roda tetikus atau pad sentuh.</li>
+          <li><strong>Zum:</strong> gunakan <span class="ui">+</span> dan <span class="ui">−</span>, atau tahan <kbd>Ctrl</kbd> (Windows) atau <kbd>⌘</kbd> (Mac) sambil menskrol. Julat zum ialah 20% hingga 200%.</li>
+          <li><strong>Muat skrin:</strong> <span class="ui">Fit</span> memaparkan keseluruhan carta. Klik nilai peratus untuk kembali ke 100%.</li>
+          <li>Tahap zum diingati untuk kali seterusnya.</li>
+        </ul>
+
+        <h2 id="ms-read">Membaca carta</h2>
+        <p>Setiap kotak ialah satu <strong>unit</strong>: Pengarah, Timbalan Pengarah, Jabatan, Bahagian atau Unit. Garisan menunjukkan hubungan pelaporan.</p>
+        <div class="demo-card" aria-hidden="true">
+          <div class="h"><small>BAHAGIAN</small><b>Penyenggaraan Mekanikal</b><i>+ ✎</i></div>
+          <div class="r"><span>DV8<small>KC</small></span><span><b>Suhaimi bin Mohamed</b><small>Ketua Bahagian</small></span></div>
+          <div class="r"><span>DV6<small>KC</small></span><span>Ridzuan bin Ibrahim</span></div>
+          <div class="r k"><span>DV5</span><span>KOSONG</span></div>
+          <div class="f">5/7 filled</div>
+        </div>
+        <ul>
+          <li><strong>Kepala kad:</strong> jenis dan nama unit. <span class="ui">+</span> menambah kakitangan dan <span class="ui">✎</span> mengedit unit.</li>
+          <li><strong>Setiap baris ialah satu jawatan:</strong> gred di sebelah kiri, dengan catatan gred seperti KC, TBK1 atau KUP di bawahnya, dan nama di sebelah kanan.</li>
+          <li><strong>Nama bercetak tebal:</strong> ketua unit (Pengarah, Timbalan Pengarah atau Ketua).</li>
+          <li><strong>Kaki kad:</strong> bilangan jawatan yang telah diisi dalam unit, contohnya <em>5/7 filled</em> (5 daripada 7 diisi).</li>
+          <li><strong>Letakkan tetikus</strong> pada nama kakitangan untuk melihat maklumat penuhnya.</li>
+        </ul>
+        <h3>Warna status</h3>
+        <table>
+          <tr><th>Warna</th><th>Status</th><th>Maksud</th></tr>
+          <tr><td><span class="swatch sw-aktif"></span>Putih</td><td>Aktif</td><td>Sedang berkhidmat</td></tr>
+          <tr><td><span class="swatch sw-kosong"></span>Kuning</td><td>Kosong</td><td>Jawatan kosong</td></tr>
+          <tr><td><span class="swatch sw-cbsm"></span>Jingga</td><td>CBSM</td><td>Cuti Belajar Sepenuh Masa</td></tr>
+          <tr><td><span class="swatch sw-temp"></span>Kelabu</td><td>Penempatan Sementara</td><td>Ditempatkan sementara di tempat lain</td></tr>
+          <tr><td><span class="swatch sw-interim"></span>Biru</td><td>Interim</td><td>Interim / pemangkuan</td></tr>
+          <tr><td><span class="swatch sw-cuti"></span>Ungu</td><td>Cuti</td><td>Sedang bercuti</td></tr>
+        </table>
+
+        <h2 id="ms-details">Nama carta, tempoh dan tarikh</h2>
+        <ol>
+          <li>Klik nama carta di bar atas, atau tajuk di bahagian atas carta.</li>
+          <li>Dalam borang <strong>Chart details</strong>, ubah <strong>Chart name</strong> (nama carta) dan <strong>Period</strong> (bulan dan tahun).</li>
+          <li>Klik <span class="ui">Save</span>.</li>
+        </ol>
+        <div class="note"><p><strong>Tarikh carta</strong> ialah tarikh carta terakhir dikemas kini. Tarikh ini dikemas kini secara automatik apabila berlaku sebarang perubahan dan tidak boleh diisi sendiri.</p></div>
+
+        <h2 id="ms-person">Mengemas kini maklumat kakitangan</h2>
+        <ol>
+          <li>Klik nama kakitangan pada carta.</li>
+          <li>Ubah maklumat dalam borang.</li>
+          <li>Klik <span class="ui">Save</span> untuk menyimpan, atau <span class="ui">Cancel</span> (atau <kbd>Esc</kbd>) untuk menutup tanpa menyimpan.</li>
+        </ol>
+        <table>
+          <tr><th>Medan</th><th>Keterangan</th></tr>
+          <tr><td>Name</td><td>Nama penuh. Wajib diisi kecuali jika status ialah <em>Kosong</em>.</td></tr>
+          <tr><td>Position</td><td>Jawatan, contohnya Penolong Pegawai Latihan Vokasional. Cadangan akan dipaparkan semasa menaip.</td></tr>
+          <tr><td>Role</td><td>Peranan kepimpinan, contohnya Ketua Bahagian atau Ketua Unit. Nama ketua dipaparkan bercetak tebal.</td></tr>
+          <tr><td>Grade</td><td>Gred perkhidmatan, contohnya DV6, N2 atau H1. Ditukar ke huruf besar secara automatik.</td></tr>
+          <tr><td>Grade notes</td><td>Catatan gred tambahan daripada carta, contohnya KC, TBK1, KUP atau M.</td></tr>
+          <tr><td>Status</td><td>Aktif, Kosong, CBSM, Penempatan Sementara, Interim atau Cuti.</td></tr>
+          <tr><td>Staff ID</td><td>Nombor pekerja (pilihan).</td></tr>
+          <tr><td>Division / Unit (placement)</td><td>Penempatan kakitangan dalam carta. Memilih unit lain di sini akan memindahkan kakitangan tersebut.</td></tr>
+          <tr><td>Department, Division</td><td>Jabatan dan Bahagian diisi secara automatik berdasarkan penempatan dan tidak boleh diedit.</td></tr>
+          <tr><td>Email, Phone, Date joined, Notes</td><td>Maklumat tambahan pilihan: emel, telefon, tarikh lantikan dan catatan.</td></tr>
+        </table>
+
+        <h3>Menambah kakitangan atau jawatan kosong</h3>
+        <ol>
+          <li>Klik <span class="ui">+</span> pada kepala kad unit berkenaan.</li>
+          <li>Isi borang. Bagi jawatan kosong, tetapkan <strong>Status</strong> kepada <em>Kosong</em> dan biarkan nama kosong.</li>
+          <li>Klik <span class="ui">Save</span>. Baris baharu ditambah di bahagian bawah unit.</li>
+        </ol>
+
+        <h3>Apabila kakitangan bertukar atau bersara</h3>
+        <p>Untuk mengekalkan jawatan dalam carta, buka maklumat kakitangan, tukar <strong>Status</strong> kepada <em>Kosong</em> dan padamkan nama. Untuk membuang jawatan sepenuhnya, klik <span class="ui">Delete</span> dalam borang dan sahkan.</p>
+
+        <h2 id="ms-drag">Seret dan lepas kakitangan</h2>
+        <ol>
+          <li>Tekan dan tahan tetikus pada nama kakitangan.</li>
+          <li>Seret ke kedudukan baharu:
+            <ul>
+              <li><strong>ke atas kakitangan lain:</strong> garisan biru menunjukkan sama ada kakitangan akan diletakkan <em>di atas</em> atau <em>di bawah</em> kakitangan tersebut;</li>
+              <li><strong>ke ruang kosong dalam kad unit:</strong> senarai akan bergaris luar dan kakitangan diletakkan di <em>hujung</em> unit tersebut.</li>
+            </ul>
+          </li>
+          <li>Lepaskan tetikus.</li>
+        </ol>
+        <p>Cara ini boleh digunakan dalam unit yang sama untuk menukar susunan, dan antara unit yang berbeza. <strong>Jabatan</strong> dan <strong>Bahagian</strong> kakitangan dikemas kini secara automatik.</p>
+        <div class="warn"><p>Seret dan lepas memerlukan tetikus atau pad sentuh. Ia tidak berfungsi pada telefon dan kebanyakan tablet. Pada peranti tersebut, buka maklumat kakitangan dan tukar <strong>Division / Unit (placement)</strong>.</p></div>
+
+        <h2 id="ms-units">Mengurus unit</h2>
+        <h3>Mengedit unit</h3>
+        <p>Klik <span class="ui">✎</span> pada kepala kad unit, atau klik dua kali pada kepala kad. Anda boleh mengubah:</p>
+        <table>
+          <tr><th>Medan</th><th>Keterangan</th></tr>
+          <tr><td>Name</td><td>Nama unit, contohnya Elektrik.</td></tr>
+          <tr><td>Type</td><td>Office / Post (pejabat atau jawatan), Jabatan, Bahagian atau Unit. Jenis ini menentukan Jabatan dan Bahagian yang diberikan kepada kakitangan.</td></tr>
+          <tr><td>Sub-units layout</td><td><em>Side by side</em> (melintang) atau <em>Stacked</em> (senarai menegak, seperti Bahagian di bawah setiap Jabatan).</td></tr>
+          <tr><td>Reports to</td><td>Unit induk. Mengubahnya akan memindahkan unit.</td></tr>
+          <tr><td>Header colour</td><td>Pilih warna kepala kad, atau tandakan <em>Inherit</em> untuk menggunakan warna unit induk.</td></tr>
+        </table>
+        <h3>Menambah unit</h3>
+        <ul>
+          <li>Buka unit dengan <span class="ui">✎</span> dan klik <span class="ui">+ Sub-unit</span> untuk menambah unit di bawahnya, atau</li>
+          <li>klik <span class="ui">+ Unit</span> di bar atas dan pilih unit induk dalam <strong>Reports to</strong>.</li>
+        </ul>
+        <h3>Memindahkan unit</h3>
+        <p>Seret unit melalui <strong>kepala kad yang berwarna</strong> dan lepaskan pada unit lain. Unit itu akan menjadi sub-unit kepada unit tersebut, bersama semua kakitangan dan sub-unitnya. Unit tidak boleh dilepaskan ke dalam sub-unitnya sendiri.</p>
+        <h3>Memadam unit</h3>
+        <p>Buka unit dan klik <span class="ui">Delete</span>. Kakitangan dan sub-unitnya akan dipindahkan ke unit induk, jadi tiada maklumat yang hilang. Unit teratas (Pengarah) hanya boleh dipadam jika ia kosong.</p>
+
+        <h2 id="ms-search">Carian dan tapisan</h2>
+        <ul>
+          <li>Taip dalam kotak carian. Anda boleh mencari mengikut nama, jawatan, gred, catatan gred, peranan, status, jabatan, bahagian, unit, nombor pekerja, emel atau catatan. Kakitangan yang sepadan diserlahkan dengan garisan hijau dan yang lain dipudarkan.</li>
+          <li>Tekan <kbd>Enter</kbd> untuk pergi ke padanan pertama dan melihat bilangan padanan.</li>
+          <li>Gunakan senarai <strong>All statuses</strong> untuk memaparkan satu status sahaja, contohnya <em>Kosong</em>.</li>
+          <li>Tekan <kbd>/</kbd> untuk terus ke kotak carian. Kosongkan kotak carian untuk menghentikan penyerlahan.</li>
+        </ul>
+
+        <h2 id="ms-summary">Panel ringkasan</h2>
+        <p>Klik <span class="ui">Summary</span> untuk membuka panel di sebelah kanan. Panel ini memaparkan:</p>
+        <ul>
+          <li><strong>Jumlah:</strong> Positions (perjawatan), Filled (diisi), Vacant (kosong) dan Units (unit).</li>
+          <li><strong>Vacancies by grade:</strong> jadual kekosongan mengikut gred, seperti jadual <em>Kekosongan Jawatan</em> dalam PDF. Klik satu baris untuk menyerlahkan jawatan kosong tersebut, dan klik sekali lagi untuk membatalkan.</li>
+          <li><strong>Status:</strong> bilangan kakitangan bagi setiap status. Klik untuk menapis carta.</li>
+          <li><strong>Legend</strong> (petunjuk) dan masa carta <strong>terakhir disimpan</strong>.</li>
+        </ul>
+
+        <h2 id="ms-undo">Batal perubahan (Undo)</h2>
+        <p>Klik <span class="ui">Undo</span> atau tekan <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> pada Mac) untuk membatalkan perubahan terakhir. Sehingga 50 langkah boleh dibatalkan.</p>
+        <div class="note"><p>Sejarah <em>Undo</em> hanya kekal selagi halaman dibuka. Selepas halaman dimuat semula atau ditutup, perubahan terdahulu tidak boleh dibatalkan lagi.</p></div>
+
+        <h2 id="ms-save">Menyimpan, sandaran dan pemulihan</h2>
+        <h3>Simpanan automatik</h3>
+        <p>Setiap perubahan terus disimpan dalam <strong>storan tempatan (<em>local storage</em>)</strong> pelayar. Tiada butang simpan untuk carta.</p>
+        <div class="warn">
+          <p>Data disimpan <strong>hanya dalam pelayar ini pada komputer ini</strong>. Data tidak akan kelihatan dalam pelayar lain, pada komputer lain, atau dalam tetingkap peribadi (<em>private/incognito</em>). Memadam data pelayaran akan memadam data carta. <strong>Buat sandaran secara berkala.</strong></p>
+        </div>
+        <h3>Eksport (sandaran)</h3>
+        <p>Pilih <span class="ui">⋯</span> → <span class="ui">Export JSON</span>. Satu fail bernama seperti <code>orgchart-2026-12-03.json</code> akan dimuat turun. Simpan fail itu di tempat yang selamat atau kongsikan dengan rakan sekerja.</p>
+        <h3>Import (pemulihan)</h3>
+        <p>Pilih <span class="ui">⋯</span> → <span class="ui">Import JSON</span> dan pilih fail yang pernah dieksport. Carta semasa akan <strong>digantikan</strong>. Jika anda berubah fikiran, klik <span class="ui">Undo</span>.</p>
+        <h3>Kembali kepada data PDF</h3>
+        <p><span class="ui">⋯</span> → <span class="ui">Reset to PDF data</span> mengembalikan carta asal daripada PDF dan membuang semua perubahan anda. Tindakan ini boleh dibatalkan selagi halaman masih dibuka.</p>
+        <p>Jika aplikasi dibuka dalam dua tab pelayar, perubahan dalam satu tab akan dipaparkan dalam tab yang satu lagi secara automatik.</p>
+
+        <h2 id="ms-print">Mencetak</h2>
+        <ol>
+          <li>Pilih <span class="ui">⋯</span> → <span class="ui">Print</span>. Carta dimuatkan pada halaman dan bar atas disembunyikan.</li>
+          <li>Halaman ditetapkan kepada <strong>A3 landskap</strong>. Pilih saiz kertas lain dalam tetingkap cetakan jika perlu, atau pilih <em>Save as PDF</em> untuk menyimpan sebagai PDF.</li>
+          <li>Jika warna tidak dicetak, hidupkan pilihan <strong>Background graphics</strong> dalam tetingkap cetakan.</li>
+        </ol>
+        <div class="tip"><p>Untuk mencetak sebahagian carta sahaja, buat carian atau tapisan dahulu. Kakitangan lain tetap dicetak seperti biasa.</p></div>
+
+        <h2 id="ms-keys">Pintasan papan kekunci</h2>
+        <table>
+          <tr><th>Kekunci</th><th>Tindakan</th></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Batal perubahan terakhir</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Pergi ke kotak carian</td></tr>
+          <tr><td><kbd>Enter</kbd> (dalam carian)</td><td>Pergi ke padanan pertama</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + skrol</td><td>Zum masuk atau keluar</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Tutup borang atau menu</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>Buka manual ini</td></tr>
+        </table>
+
+        <h2 id="ms-faq">Penyelesaian masalah</h2>
+        <h3>Perubahan saya hilang</h3>
+        <p>Pastikan anda menggunakan pelayar dan komputer yang sama, dan bukan tetingkap peribadi. Jika data pelayaran telah dipadam, import fail sandaran JSON yang terkini.</p>
+        <h3>Saya tidak dapat menyeret kakitangan</h3>
+        <p>Tekan pada baris nama kakitangan, bukan pada ruang latar, dan tahan semasa menggerakkan tetikus. Pada peranti sentuh, gunakan borang kakitangan untuk menukar penempatan.</p>
+        <h3>Carta terlalu kecil atau terlalu besar</h3>
+        <p>Klik <span class="ui">Fit</span>, atau klik nilai peratus untuk kembali ke 100%.</p>
+        <h3>Saya tersilap membuat perubahan</h3>
+        <p>Klik <span class="ui">Undo</span>. Jika halaman telah dimuat semula, import fail sandaran atau betulkan maklumat secara manual.</p>
+        <p class="back-top"><a href="#manual-ms">↑ Kembali ke atas</a></p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const KEY = 'orgchart-manual-lang';
+      const TEXT = {
+        en: { title: 'Organisation Chart — User Manual', toc: 'Contents', doc: 'User Manual — Org Chart' },
+        ms: { title: 'Carta Organisasi — Manual Pengguna', toc: 'Kandungan', doc: 'Manual Pengguna — Carta Organisasi' },
+      };
+
+      function setLang(lang, { scroll } = {}) {
+        if (!TEXT[lang]) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = TEXT[lang].doc;
+        document.getElementById('barTitle').textContent = TEXT[lang].title;
+        document.getElementById('tocTitle').textContent = TEXT[lang].toc;
+        document.getElementById('manual-en').hidden = lang !== 'en';
+        document.getElementById('manual-ms').hidden = lang !== 'ms';
+        document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+        document.querySelectorAll('[data-en]').forEach((n) => { n.hidden = lang !== 'en'; });
+        document.querySelectorAll('[data-ms]').forEach((n) => { n.hidden = lang !== 'ms'; });
+
+        // Contents list built from the section headings of the visible manual
+        const toc = document.getElementById('toc');
+        toc.innerHTML = '';
+        document.querySelectorAll(`#manual-${lang} h2[id]`).forEach((h) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          toc.appendChild(li);
+        });
+
+        localStorage.setItem(KEY, lang);
+        if (scroll) window.scrollTo({ top: 0 });
+      }
+
+      // Pick language from the link (#en / #ms or a section id), then saved choice, then browser
+      function langFromHash() {
+        const h = location.hash.slice(1);
+        if (h === 'en' || h === 'ms') return h;
+        if (/^(en|ms)-/.test(h)) return h.slice(0, 2);
+        if (h === 'manual-en') return 'en';
+        if (h === 'manual-ms') return 'ms';
+        return null;
+      }
+      const initial = langFromHash() || localStorage.getItem(KEY) ||
+        ((navigator.language || '').toLowerCase().startsWith('ms') ? 'ms' : 'en');
+      setLang(initial);
+      const target = location.hash.length > 3 && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+
+      document.querySelectorAll('[data-lang]').forEach((b) =>
+        b.addEventListener('click', () => {
+          setLang(b.dataset.lang, { scroll: true });
+          history.replaceState(null, '', '#' + b.dataset.lang);
+        }));
+      window.addEventListener('hashchange', () => { const l = langFromHash(); if (l) setLang(l); });
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+    })();
+  </script>
+</body>
+</html>
